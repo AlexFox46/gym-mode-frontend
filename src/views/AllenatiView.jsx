@@ -5,6 +5,30 @@ import { fetchExerciseAlternatives } from '../services/supabaseServices';
 import { ExerciseDetailModal } from '../components/ExerciseDetailModal';
 
 // ============================================================================
+// HELPER: Timer Orologio iPhone via Comandi Rapidi (Shortcuts)
+// Richiede un comando rapido chiamato esattamente come SHORTCUT_TIMER_NAME che
+// riceve in ingresso i secondi (testo) e li usa nell'azione "Avvia timer".
+// ============================================================================
+const SHORTCUT_TIMER_NAME = 'Timer Recupero';
+
+const isIOSDevice = () =>
+  typeof navigator !== 'undefined' &&
+  (/iPhone|iPad|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));
+
+const startIosClockTimer = (seconds) => {
+  if (!isIOSDevice() || !seconds || seconds <= 0) return;
+  try {
+    const callback = encodeURIComponent(window.location.href);
+    window.location.href =
+      `shortcuts://x-callback-url/run-shortcut?name=${encodeURIComponent(SHORTCUT_TIMER_NAME)}` +
+      `&input=text&text=${seconds}&x-success=${callback}&x-cancel=${callback}&x-error=${callback}`;
+  } catch (e) {
+    console.warn('Impossibile avviare il timer iOS:', e);
+  }
+};
+
+// ============================================================================
 // HELPER: Persistenza Allenamento in Corso via localStorage
 // ============================================================================
 const WORKOUT_STORAGE_KEY = 'gym_active_workout';
@@ -402,12 +426,14 @@ export const AllenatiView = ({ settings, schedaAttiva, onWorkoutComplete, onNavi
       setCurrentSet(prev => prev + 1);
       setRestTime(exerciseRest);
       setIsRestActive(true);
+      startIosClockTimer(exerciseRest);
     } else if (exerciseIndex < localRoutine.length - 1) {
       // Esercizio completato — avvia il recupero PRIMA di passare al prossimo
       const completedExerciseRest = exerciseRest;
       setRestTime(completedExerciseRest);
       setIsRestActive(true);
       setPendingNextExercise(true);
+      startIosClockTimer(completedExerciseRest);
     } else {
       // Tutti gli esercizi della giornata completati!
       triggerHaptic([300, 100, 300]);
