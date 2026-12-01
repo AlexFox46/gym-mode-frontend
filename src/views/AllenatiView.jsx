@@ -19,10 +19,9 @@ const isIOSDevice = () =>
 const startIosClockTimer = (seconds) => {
   if (!isIOSDevice() || !seconds || seconds <= 0) return;
   try {
-    const callback = encodeURIComponent(window.location.href);
     window.location.href =
-      `shortcuts://x-callback-url/run-shortcut?name=${encodeURIComponent(SHORTCUT_TIMER_NAME)}` +
-      `&input=text&text=${seconds}&x-success=${callback}&x-cancel=${callback}&x-error=${callback}`;
+      `shortcuts://run-shortcut?name=${encodeURIComponent(SHORTCUT_TIMER_NAME)}` +
+      `&input=text&text=${seconds}`;
   } catch (e) {
     console.warn('Impossibile avviare il timer iOS:', e);
   }
