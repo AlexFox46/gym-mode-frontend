@@ -14,6 +14,7 @@ html, body {
 @layer base {
   body {
     @apply bg-surface text-text-primary font-sans antialiased;
+    line-height: 1.5;
   }
   
   html.dark body {

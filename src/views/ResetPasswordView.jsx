@@ -33,7 +33,7 @@ export const ResetPasswordView = ({ onDone }) => {
 
   const inputCls =
     'h-11 px-3 border border-neutral-300 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-950 rounded-md focus:outline-none focus:ring-2 focus:ring-focus text-sm dark:text-white font-medium';
-  const labelCls = 'text-[10px] font-bold text-neutral-400 uppercase tracking-wider';
+  const labelCls = 'text-xs font-bold text-neutral-400 uppercase tracking-wider';
 
   return (
     <div className="min-h-screen flex flex-col justify-center bg-neutral-50 dark:bg-neutral-950 px-6 font-sans">

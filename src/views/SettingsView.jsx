@@ -41,7 +41,7 @@ export const SettingsView = ({ settings, onSettingsChange, onLogout, onBack }) =
       <div className="space-y-6">
         {/* PREFERENZE APP */}
         <div>
-          <span className="flex items-center gap-2 text-[10px] font-black tracking-widest text-text-secondary uppercase mb-3 ml-1">
+          <span className="flex items-center gap-2 text-xs font-black tracking-widest text-text-secondary uppercase mb-3 ml-1">
             <Settings size={14} /> Preferenze
           </span>
           <Card>
@@ -53,7 +53,7 @@ export const SettingsView = ({ settings, onSettingsChange, onLogout, onBack }) =
               <select 
                 value={settings.theme_preference}
                 onChange={(e) => updateSetting('theme_preference', e.target.value)}
-                className="bg-surface-tertiary border-none rounded-xl p-2 text-[11px] font-black text-white focus:ring-2 focus:ring-primary outline-none"
+                className="bg-surface-tertiary border-none rounded-xl p-2 text-xs font-black text-white focus:ring-2 focus:ring-primary outline-none"
               >
                 <option value="System">Sistema</option>
                 <option value="Light">Light Mode</option>
@@ -65,7 +65,7 @@ export const SettingsView = ({ settings, onSettingsChange, onLogout, onBack }) =
 
         {/* FEEDBACK & NOTIFICHE */}
         <div>
-          <span className="flex items-center gap-2 text-[10px] font-black tracking-widest text-text-secondary uppercase mb-3 ml-1">
+          <span className="flex items-center gap-2 text-xs font-black tracking-widest text-text-secondary uppercase mb-3 ml-1">
             <Smartphone size={14} /> Feedback
           </span>
           <Card className="space-y-6">
@@ -88,7 +88,7 @@ export const SettingsView = ({ settings, onSettingsChange, onLogout, onBack }) =
 
         {/* AZIONI E SICUREZZA */}
         <div>
-          <span className="text-[10px] font-black tracking-widest text-text-secondary uppercase mb-3 ml-1 block">Zona Sicurezza</span>
+          <span className="text-xs font-black tracking-widest text-text-secondary uppercase mb-3 ml-1 block">Zona Sicurezza</span>
           <div className="space-y-3">
             <Button variant="secondary" fullWidth disabled title="Funzionalità in arrivo">
               <Download size={16} className="mr-2" /> Esporta Storico (in arrivo)

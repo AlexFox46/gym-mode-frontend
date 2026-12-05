@@ -482,11 +482,11 @@ export const SchedeView = ({ schede, setSchede, schedaAttiva, setSchedaAttiva, e
                       <div className="flex items-center gap-2">
                         <span className="font-bold text-white">{s.name}</span>
                         {s.isActive && (
-                          <span className="text-[10px] font-black text-primary uppercase">✓ Attiva</span>
+                          <span className="text-xs font-black text-primary uppercase">✓ Attiva</span>
                         )}
                       </div>
                       <div className="mt-1 flex items-center gap-1.5">
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-spotter/10 border border-spotter/30 text-spotter text-[10px] font-bold uppercase tracking-wider shadow-spotter-subtle">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-spotter/10 border border-spotter/30 text-spotter text-xs font-bold uppercase tracking-wider shadow-spotter-subtle">
                           <Sparkles size={10} />
                           {currentGoalObj.label}
                         </span>
@@ -537,7 +537,7 @@ export const SchedeView = ({ schede, setSchede, schedaAttiva, setSchedaAttiva, e
               className={`w-full bg-surface-secondary p-4 rounded-2xl text-white border ${error ? 'border-red-500' : 'border-surface-tertiary'}`} 
               placeholder="Es. Scheda Invernale Push-Pull..." 
             />
-            {error && <p className="text-red-500 text-[10px] font-black ml-2 mt-1">{error}</p>}
+            {error && <p className="text-red-500 text-xs font-black ml-2 mt-1">{error}</p>}
           </div>
 
           <div>
@@ -558,7 +558,7 @@ export const SchedeView = ({ schede, setSchede, schedaAttiva, setSchedaAttiva, e
                   }`}
                 >
                   <div className="text-xs font-black uppercase tracking-wide mb-0.5">{g.label}</div>
-                  <div className="text-[10px] leading-tight text-text-secondary">{g.desc}</div>
+                  <div className="text-xs leading-tight text-text-secondary">{g.desc}</div>
                 </button>
               ))}
             </div>
@@ -575,13 +575,13 @@ export const SchedeView = ({ schede, setSchede, schedaAttiva, setSchedaAttiva, e
           <div className="bg-surface-secondary p-4 rounded-2xl border border-surface-tertiary space-y-3">
             <div className="flex justify-between items-center">
               <div>
-                <span className="text-[10px] uppercase font-bold text-text-secondary">Scheda in modifica</span>
+                <span className="text-xs uppercase font-bold text-text-secondary">Scheda in modifica</span>
                 <h2 className="text-lg font-black text-white">{newSchedaName || 'Nuova Scheda'}</h2>
               </div>
             </div>
 
             <div>
-              <label className="text-[10px] font-black text-spotter uppercase tracking-wider flex items-center gap-1.5 mb-2">
+              <label className="text-xs font-black text-spotter uppercase tracking-wider flex items-center gap-1.5 mb-2">
                 <Sparkles size={12} className="animate-pulse" />
                 Obiettivo Spotter:
               </label>
@@ -591,7 +591,7 @@ export const SchedeView = ({ schede, setSchede, schedaAttiva, setSchedaAttiva, e
                     key={g.id}
                     type="button"
                     onClick={() => setNewSchedaGoal(g.id)}
-                    className={`p-2 rounded-xl border text-left text-[11px] font-bold transition-all active:scale-95 ${
+                    className={`p-2 rounded-xl border text-left text-xs font-bold transition-all active:scale-95 ${
                       newSchedaGoal === g.id
                         ? 'bg-spotter/20 border-spotter text-spotter shadow-spotter-subtle'
                         : 'bg-surface border-surface-tertiary text-text-secondary hover:border-surface-tertiary/80'
@@ -686,7 +686,7 @@ export const SchedeView = ({ schede, setSchede, schedaAttiva, setSchedaAttiva, e
                   {/* Info Esercizio */}
                   <div className="flex-1 ml-1">
                     <p className="font-bold text-white text-sm">{ex.name}</p>
-                    <p className="text-[10px] text-text-secondary">{ex.sets}×{ex.reps} @ {ex.weight}kg • {ex.rest}s</p>
+                    <p className="text-xs text-text-secondary">{ex.sets}×{ex.reps} @ {ex.weight}kg • {ex.rest}s</p>
                   </div>
 
                   {/* Azioni Info / Modifica / Elimina con touch area generosa */}
@@ -755,7 +755,7 @@ export const SchedeView = ({ schede, setSchede, schedaAttiva, setSchedaAttiva, e
                   <button
                     type="button"
                     onClick={() => setMuscleFilter('')}
-                    className={`px-3 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-wider transition-all whitespace-nowrap ${
+                    className={`px-3 py-1.5 rounded-lg text-xs font-black uppercase tracking-wider transition-all whitespace-nowrap ${
                       !muscleFilter 
                         ? 'bg-primary text-white shadow-sm' 
                         : 'bg-surface-tertiary text-text-secondary hover:text-white'
@@ -768,7 +768,7 @@ export const SchedeView = ({ schede, setSchede, schedaAttiva, setSchedaAttiva, e
                       key={m}
                       type="button"
                       onClick={() => setMuscleFilter(muscleFilter === m ? '' : m)}
-                      className={`px-3 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-wider transition-all whitespace-nowrap ${
+                      className={`px-3 py-1.5 rounded-lg text-xs font-black uppercase tracking-wider transition-all whitespace-nowrap ${
                         muscleFilter === m 
                           ? 'bg-primary text-white shadow-sm' 
                           : 'bg-surface-tertiary text-text-secondary hover:text-white'
@@ -834,7 +834,7 @@ export const SchedeView = ({ schede, setSchede, schedaAttiva, setSchedaAttiva, e
                           {/* Badge Tooltip reattivo per esercizi già in scheda */}
                           {isInScheda && (
                             <Tooltip text={tooltipText}>
-                              <span className={`px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider flex items-center gap-1 border cursor-help ${
+                              <span className={`px-2 py-0.5 rounded-full text-xs font-black uppercase tracking-wider flex items-center gap-1 border cursor-help ${
                                 isInCurrentDay
                                   ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40'
                                   : 'bg-amber-500/20 text-amber-300 border-amber-500/40'
@@ -855,7 +855,7 @@ export const SchedeView = ({ schede, setSchede, schedaAttiva, setSchedaAttiva, e
                             </button>
                           </Tooltip>
                         </div>
-                        <p className="text-[10px] text-text-secondary">{ex.primary_muscle_group || ex.muscle} • {ex.equipment}</p>
+                        <p className="text-xs text-text-secondary">{ex.primary_muscle_group || ex.muscle} • {ex.equipment}</p>
                       </div>
 
                       <Tooltip text={tooltipText}>

@@ -245,7 +245,7 @@ function App() {
             strokeWidth={activeTab === 'allenati' ? 2.5 : 1.8} 
             fill={activeTab === 'allenati' ? 'currentColor' : 'none'} 
           />
-          <span className={`font-sans text-[10px] uppercase mt-1 tracking-wider ${
+          <span className={`font-sans text-xs uppercase mt-1 tracking-wider ${
             activeTab === 'allenati' ? 'font-black text-primary' : 'font-semibold text-neutral-400'
           }`}>
             Allenati
@@ -263,7 +263,7 @@ function App() {
             strokeWidth={activeTab === 'schede' ? 2.5 : 1.8} 
             fill={activeTab === 'schede' ? 'currentColor' : 'none'} 
           />
-          <span className={`font-sans text-[10px] uppercase mt-1 tracking-wider ${
+          <span className={`font-sans text-xs uppercase mt-1 tracking-wider ${
             activeTab === 'schede' ? 'font-black text-primary' : 'font-semibold text-neutral-400'
           }`}>
             Schede
@@ -281,7 +281,7 @@ function App() {
             strokeWidth={activeTab === 'spotter' ? 2.5 : 1.8} 
             className={activeTab === 'spotter' ? 'animate-pulse' : ''}
           />
-          <span className={`font-sans text-[10px] uppercase mt-1 tracking-wider ${
+          <span className={`font-sans text-xs uppercase mt-1 tracking-wider ${
             activeTab === 'spotter' ? 'font-black text-spotter' : 'font-semibold text-neutral-400'
           }`}>
             Spotter
@@ -299,7 +299,7 @@ function App() {
             strokeWidth={activeTab === 'progressi' ? 2.5 : 1.8} 
             fill={activeTab === 'progressi' ? 'currentColor' : 'none'} 
           />
-          <span className={`font-sans text-[10px] uppercase mt-1 tracking-wider ${
+          <span className={`font-sans text-xs uppercase mt-1 tracking-wider ${
             activeTab === 'progressi' ? 'font-black text-primary' : 'font-semibold text-neutral-400'
           }`}>
             Progressi

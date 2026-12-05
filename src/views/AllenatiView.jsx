@@ -585,7 +585,7 @@ export const AllenatiView = ({ settings, schedaAttiva, onWorkoutComplete, onNavi
             <ArrowLeft size={20} />
           </button>
           <div className="flex-1">
-            <span className="text-[10px] font-black uppercase tracking-widest text-primary">{schedaAttiva.name}</span>
+            <span className="text-xs font-black uppercase tracking-widest text-primary">{schedaAttiva.name}</span>
             <h1 className="text-xl font-black text-white">Allenamento {detailDay}</h1>
           </div>
         </div>
@@ -604,7 +604,7 @@ export const AllenatiView = ({ settings, schedaAttiva, onWorkoutComplete, onNavi
 
           {/* Header lista esercizi con matita per modifica */}
           <div className="flex items-center justify-between">
-            <h2 className="text-[10px] font-black uppercase tracking-widest text-text-secondary">
+            <h2 className="text-xs font-black uppercase tracking-widest text-text-secondary">
               Esercizi in programma ({detailRoutine.length})
             </h2>
             <button 
@@ -633,10 +633,10 @@ export const AllenatiView = ({ settings, schedaAttiva, onWorkoutComplete, onNavi
                         <Info size={14} />
                       </button>
                     </div>
-                    <p className="text-[10px] text-text-secondary mt-0.5">{ex.sets} set × {ex.reps} rip @ {ex.weight}kg</p>
+                    <p className="text-xs text-text-secondary mt-0.5">{ex.sets} set × {ex.reps} rip @ {ex.weight}kg</p>
                   </div>
                 </div>
-                <span className="text-[10px] text-text-tertiary font-mono bg-surface-tertiary/50 px-2 py-1 rounded-md ml-2">{ex.rest || 90}s</span>
+                <span className="text-xs text-text-tertiary font-mono bg-surface-tertiary/50 px-2 py-1 rounded-md ml-2">{ex.rest || 90}s</span>
               </div>
             ))}
           </div>
@@ -667,7 +667,7 @@ export const AllenatiView = ({ settings, schedaAttiva, onWorkoutComplete, onNavi
             <button 
               key={day} 
               onClick={() => scrollToDay(day)} 
-              className={`px-5 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest whitespace-nowrap transition-all ${activeDay === day ? 'bg-primary text-black shadow-md scale-105' : 'bg-surface-secondary text-text-secondary'}`}
+              className={`px-5 py-2 rounded-xl text-xs font-black uppercase tracking-widest whitespace-nowrap transition-all ${activeDay === day ? 'bg-primary text-black shadow-md scale-105' : 'bg-surface-secondary text-text-secondary'}`}
             >
               {day}
             </button>
@@ -726,10 +726,10 @@ export const AllenatiView = ({ settings, schedaAttiva, onWorkoutComplete, onNavi
                   <div className="flex flex-col h-full space-y-3">
                     <Card className="flex-1 bg-surface-secondary border-2 border-surface-tertiary p-4 overflow-hidden">
                       <div className="flex items-center justify-between border-b border-surface-tertiary pb-2">
-                        <span className="text-[10px] font-black uppercase tracking-widest text-primary bg-primary/10 px-3 py-1 rounded-full">
+                        <span className="text-xs font-black uppercase tracking-widest text-primary bg-primary/10 px-3 py-1 rounded-full">
                           {schedaAttiva.name}
                         </span>
-                        <span className="text-[10px] font-bold text-text-secondary uppercase bg-surface-tertiary px-2.5 py-1 rounded-lg">
+                        <span className="text-xs font-bold text-text-secondary uppercase bg-surface-tertiary px-2.5 py-1 rounded-lg">
                           {dayRoutine.length} Esercizi
                         </span>
                       </div>
@@ -737,7 +737,7 @@ export const AllenatiView = ({ settings, schedaAttiva, onWorkoutComplete, onNavi
                       <div className="mt-3 mb-3 flex items-center justify-between">
                         <div>
                           <h1 className="text-xl font-black text-white">Allenamento {day}</h1>
-                          <p className="text-[10px] text-text-secondary mt-0.5">
+                          <p className="text-xs text-text-secondary mt-0.5">
                             Lista degli esercizi in programma.
                           </p>
                         </div>
@@ -757,13 +757,13 @@ export const AllenatiView = ({ settings, schedaAttiva, onWorkoutComplete, onNavi
                           {previewExercises.map((ex, idx) => (
                             <div key={ex.instanceId || idx} className="p-2.5 rounded-xl bg-surface/80 border border-surface-tertiary flex items-center justify-between">
                               <div className="flex items-center gap-2.5">
-                                <div className="w-6 h-6 rounded-md bg-surface-tertiary flex items-center justify-center font-bold text-[10px] text-primary">#{idx + 1}</div>
+                                <div className="w-6 h-6 rounded-md bg-surface-tertiary flex items-center justify-center font-bold text-xs text-primary">#{idx + 1}</div>
                                 <div>
-                                  <h3 className="font-bold text-white text-[11px] leading-tight">{ex.name}</h3>
-                                  <p className="text-[9px] text-text-secondary mt-0.5">{ex.sets}s × {ex.reps}r @ {ex.weight}kg</p>
+                                  <h3 className="font-bold text-white text-xs leading-tight">{ex.name}</h3>
+                                  <p className="text-xs text-text-secondary mt-0.5">{ex.sets}s × {ex.reps}r @ {ex.weight}kg</p>
                                 </div>
                               </div>
-                              <span className="text-[9px] text-text-tertiary font-mono bg-surface-tertiary/50 px-1.5 py-0.5 rounded">{ex.rest || 90}s</span>
+                              <span className="text-xs text-text-tertiary font-mono bg-surface-tertiary/50 px-1.5 py-0.5 rounded">{ex.rest || 90}s</span>
                             </div>
                           ))}
                         </div>
@@ -774,10 +774,10 @@ export const AllenatiView = ({ settings, schedaAttiva, onWorkoutComplete, onNavi
                             {/* 4° esercizio parzialmente visibile */}
                             <div className="p-2.5 rounded-xl bg-surface/80 border border-surface-tertiary flex items-center justify-between">
                               <div className="flex items-center gap-2.5">
-                                <div className="w-6 h-6 rounded-md bg-surface-tertiary flex items-center justify-center font-bold text-[10px] text-primary">#4</div>
+                                <div className="w-6 h-6 rounded-md bg-surface-tertiary flex items-center justify-center font-bold text-xs text-primary">#4</div>
                                 <div>
-                                  <h3 className="font-bold text-white text-[11px] leading-tight">{dayRoutine[3].name}</h3>
-                                  <p className="text-[9px] text-text-secondary mt-0.5">{dayRoutine[3].sets}s × {dayRoutine[3].reps}r @ {dayRoutine[3].weight}kg</p>
+                                  <h3 className="font-bold text-white text-xs leading-tight">{dayRoutine[3].name}</h3>
+                                  <p className="text-xs text-text-secondary mt-0.5">{dayRoutine[3].sets}s × {dayRoutine[3].reps}r @ {dayRoutine[3].weight}kg</p>
                                 </div>
                               </div>
                             </div>
@@ -792,7 +792,7 @@ export const AllenatiView = ({ settings, schedaAttiva, onWorkoutComplete, onNavi
                         {hasMore && (
                           <button 
                             onClick={() => setDetailDay(day)}
-                            className="w-full text-center text-[10px] text-primary font-bold mt-2 py-1 hover:underline"
+                            className="w-full text-center text-xs text-primary font-bold mt-2 py-1 hover:underline"
                           >
                             Vedi tutti i {dayRoutine.length} esercizi →
                           </button>
@@ -845,11 +845,11 @@ export const AllenatiView = ({ settings, schedaAttiva, onWorkoutComplete, onNavi
         <div className="flex items-center gap-2">
           <Clock size={16} className="text-primary animate-pulse" />
           <span className="text-xs font-mono font-bold text-white">{formatTime(elapsedWorkoutSeconds)}</span>
-          <span className="text-[10px] text-text-secondary uppercase font-bold ml-1">• {activeDay}</span>
+          <span className="text-xs text-text-secondary uppercase font-bold ml-1">• {activeDay}</span>
         </div>
         <button 
           onClick={handleCancelWorkout}
-          className="text-[10px] font-bold text-red-400 hover:text-red-300 flex items-center gap-1 uppercase tracking-wider"
+          className="text-xs font-bold text-red-400 hover:text-red-300 flex items-center gap-1 uppercase tracking-wider"
         >
           <XCircle size={14} /> Termina
         </button>
@@ -862,7 +862,7 @@ export const AllenatiView = ({ settings, schedaAttiva, onWorkoutComplete, onNavi
           <Card className="relative overflow-hidden border-2 border-dashed border-primary/70 bg-surface-secondary shadow-primary-glow/20 transition-all">
             <div className="flex items-start justify-between gap-2 mb-2">
               <div className="flex-1">
-                <span className="text-[10px] font-black uppercase tracking-widest text-primary bg-primary/10 px-2.5 py-1 rounded-full border border-primary/30 inline-flex items-center gap-1.5 animate-pulse mb-1.5">
+                <span className="text-xs font-black uppercase tracking-widest text-primary bg-primary/10 px-2.5 py-1 rounded-full border border-primary/30 inline-flex items-center gap-1.5 animate-pulse mb-1.5">
                   <span>🔄</span> PROSSIMO ESERCIZIO (in arrivo)
                 </span>
                 <h2 className="text-xl font-black text-white leading-tight mt-1">{nextExercise.name}</h2>
@@ -899,7 +899,7 @@ export const AllenatiView = ({ settings, schedaAttiva, onWorkoutComplete, onNavi
           <Card className="relative overflow-hidden border-2 border-surface-tertiary transition-all">
             <div className="flex items-start justify-between gap-2 mb-2">
               <div className="flex-1">
-                <span className="text-[10px] font-bold uppercase tracking-widest text-text-secondary">Esercizio {exerciseIndex + 1} di {localRoutine.length}</span>
+                <span className="text-xs font-bold uppercase tracking-widest text-text-secondary">Esercizio {exerciseIndex + 1} di {localRoutine.length}</span>
                 <h2 className="text-xl font-black text-white leading-tight mt-0.5">{currentExercise.name}</h2>
                 <p className="text-text-secondary text-xs font-bold uppercase tracking-widest mt-1">
                   {currentExercise.sets} set • {currentExercise.reps} rip
@@ -961,7 +961,7 @@ export const AllenatiView = ({ settings, schedaAttiva, onWorkoutComplete, onNavi
               <div className={`text-6xl font-mono font-black ${pendingNextExercise ? 'text-primary' : 'text-amber-400'}`}>
                 {formatTime(restTime)}
               </div>
-              <p className="text-[11px] font-black uppercase mt-3 tracking-widest text-white flex items-center justify-center gap-1.5">
+              <p className="text-xs font-black uppercase mt-3 tracking-widest text-white flex items-center justify-center gap-1.5">
                 <span>⚡</span>
                 <span>
                   {pendingNextExercise 
@@ -977,7 +977,7 @@ export const AllenatiView = ({ settings, schedaAttiva, onWorkoutComplete, onNavi
                 <span>✓</span>
                 <span>COMPLETA SET #{currentSet}</span>
               </div>
-              <p className="text-[10px] font-black uppercase tracking-widest text-text-secondary mt-1">
+              <p className="text-xs font-black uppercase tracking-widest text-text-secondary mt-1">
                 Tocca qui per registrare la serie ed avviare il timer
               </p>
             </>
@@ -1034,7 +1034,7 @@ export const AllenatiView = ({ settings, schedaAttiva, onWorkoutComplete, onNavi
                         >
                           <div>
                             <p className="font-bold text-white text-sm group-hover:text-primary transition-colors">{ex.name}</p>
-                            <p className="text-[10px] text-text-secondary mt-1">{ex.muscle} • {ex.equipment}</p>
+                            <p className="text-xs text-text-secondary mt-1">{ex.muscle} • {ex.equipment}</p>
                           </div>
                           <span className="text-xs font-bold text-primary opacity-0 group-hover:opacity-100 transition-opacity">Seleziona ➔</span>
                         </button>
@@ -1081,10 +1081,10 @@ export const AllenatiView = ({ settings, schedaAttiva, onWorkoutComplete, onNavi
             {/* DOMANDA 1: Fatica Percepita (sRPE) */}
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <label className="text-[11px] font-black text-white uppercase tracking-wider block">
+                <label className="text-xs font-black text-white uppercase tracking-wider block">
                   1. Fatica Percepita (sRPE)
                 </label>
-                <span className="text-[10px] font-bold text-spotter bg-spotter/10 px-2 py-0.5 rounded-md border border-spotter/20">
+                <span className="text-xs font-bold text-spotter bg-spotter/10 px-2 py-0.5 rounded-md border border-spotter/20">
                   {feedbackFatigue === 1 && 'RPE 6 • Leggero'}
                   {feedbackFatigue === 2 && 'RPE 7-8 • Ideale'}
                   {feedbackFatigue === 3 && 'RPE 9 • Molto Duro'}
@@ -1112,7 +1112,7 @@ export const AllenatiView = ({ settings, schedaAttiva, onWorkoutComplete, onNavi
                     }`}
                   >
                     <span className="text-xs font-black">{opt.label}</span>
-                    <span className="text-[9px] opacity-75 font-medium">{opt.desc}</span>
+                    <span className="text-xs opacity-75 font-medium">{opt.desc}</span>
                   </button>
                 ))}
               </div>
@@ -1120,7 +1120,7 @@ export const AllenatiView = ({ settings, schedaAttiva, onWorkoutComplete, onNavi
 
             {/* DOMANDA 2: Fastidi o Dolori Articolari */}
             <div className="space-y-2">
-              <label className="text-[11px] font-black text-white uppercase tracking-wider block">
+              <label className="text-xs font-black text-white uppercase tracking-wider block">
                 2. Fastidi Articolari (Facoltativo)
               </label>
               <div className="flex flex-wrap gap-1.5">
@@ -1170,14 +1170,14 @@ export const AllenatiView = ({ settings, schedaAttiva, onWorkoutComplete, onNavi
             {/* RILEVAMENTO AUTOMATICO ESERCIZIO CRITICO */}
             <div className="bg-surface p-3 rounded-2xl border border-surface-tertiary/70 space-y-1 text-left">
               <div className="flex items-center justify-between">
-                <div className="flex items-center gap-1.5 text-spotter font-bold text-[11px]">
+                <div className="flex items-center gap-1.5 text-spotter font-bold text-xs">
                   <Sparkles size={12} />
                   <span>Auto-Rilevamento Spotter</span>
                 </div>
                 <button
                   type="button"
                   onClick={() => setShowExercisePicker(!showExercisePicker)}
-                  className="text-[10px] text-text-tertiary hover:text-white underline font-semibold"
+                  className="text-xs text-text-tertiary hover:text-white underline font-semibold"
                 >
                   {showExercisePicker ? 'Chiudi' : 'Modifica'}
                 </button>

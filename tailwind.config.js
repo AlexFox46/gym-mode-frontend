@@ -8,7 +8,7 @@ module.exports = {
         // Palette basata sulla reference Behance / GymMode DS
         primary: { DEFAULT: '#FF5722', dark: '#E64A19', light: '#FF8A65' }, // Arancio Energetico
         surface: { DEFAULT: '#0A0A0A', secondary: '#121212', tertiary: '#262626', hover: '#1E1E1E' },
-        text: { primary: '#FFFFFF', secondary: '#A3A3A3', tertiary: '#737373', muted: '#525252' },
+        text: { primary: '#FFFFFF', secondary: '#B8B8B8', tertiary: '#999999', muted: '#8A8A8A' }, // tutti >= 4.5:1 su surface/surface-secondary
         // Feedback Semantico
         feedback: {
           success: '#22C55E',
@@ -24,6 +24,15 @@ module.exports = {
           surface: '#00232C',
           glow: 'rgba(0, 210, 255, 0.4)'
         }
+      },
+      // Scala tipografica leggibile: minimo 14px, interlinea 1.5
+      fontSize: {
+        xs: ['0.875rem', { lineHeight: '1.5' }],   // 14px - didascalie, etichette
+        sm: ['1rem', { lineHeight: '1.5' }],       // 16px - testo secondario/paragrafi
+        base: ['1.125rem', { lineHeight: '1.5' }], // 18px - testo principale
+        lg: ['1.25rem', { lineHeight: '1.5' }],    // 20px
+        xl: ['1.5rem', { lineHeight: '1.4' }],     // 24px
+        '2xl': ['1.75rem', { lineHeight: '1.3' }], // 28px
       },
       boxShadow: {
         'spotter-glow': '0 0 20px rgba(0, 210, 255, 0.35)',

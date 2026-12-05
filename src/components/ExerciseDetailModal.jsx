@@ -104,7 +104,7 @@ const ExerciseMediaSlideshow = ({ exercise }) => {
                       {isPlaying ? <Pause size={12} /> : <Play size={12} />}
                     </button>
 
-                    <div className="pointer-events-auto bg-black/70 backdrop-blur-md px-2.5 py-0.5 rounded-full text-[9px] font-bold text-white uppercase tracking-wider flex items-center gap-1">
+                    <div className="pointer-events-auto bg-black/70 backdrop-blur-md px-2.5 py-0.5 rounded-full text-xs font-bold text-white uppercase tracking-wider flex items-center gap-1">
                       <span>Movimento: </span>
                       <strong className="text-primary">{currentFrame === 0 ? 'Partenza' : 'Arrivo'}</strong>
                     </div>
@@ -117,12 +117,12 @@ const ExerciseMediaSlideshow = ({ exercise }) => {
                   <Dumbbell size={24} />
                 </div>
                 <h4 className="text-xs font-bold text-white mb-1">{exercise.name}</h4>
-                <span className="px-2.5 py-0.5 rounded-full bg-surface-tertiary text-[10px] text-text-secondary font-mono mb-2">
+                <span className="px-2.5 py-0.5 rounded-full bg-surface-tertiary text-xs text-text-secondary font-mono mb-2">
                   Dimostrazione non disponibile
                 </span>
                 <button
                   onClick={() => setActiveSlide(1)}
-                  className="text-[10px] font-bold text-primary hover:underline flex items-center gap-1 mt-1"
+                  className="text-xs font-bold text-primary hover:underline flex items-center gap-1 mt-1"
                 >
                   <span>Vedi Focus Muscolare Anatomico →</span>
                 </button>
@@ -197,16 +197,16 @@ export const ExerciseDetailModal = ({ exercise, onClose, allExercises = [], onSe
         <div className="relative p-5 pb-3 border-b border-surface-tertiary flex items-start justify-between bg-surface-secondary/80">
           <div>
             <div className="flex items-center gap-2 mb-1.5 flex-wrap">
-              <span className="px-2.5 py-0.5 rounded-full bg-primary/15 border border-primary/30 text-primary text-[10px] font-black uppercase tracking-wider">
+              <span className="px-2.5 py-0.5 rounded-full bg-primary/15 border border-primary/30 text-primary text-xs font-black uppercase tracking-wider">
                 {enriched.equipment}
               </span>
-              <span className="px-2.5 py-0.5 rounded-full bg-surface-tertiary border border-surface-tertiary text-text-secondary text-[10px] font-black uppercase tracking-wider">
+              <span className="px-2.5 py-0.5 rounded-full bg-surface-tertiary border border-surface-tertiary text-text-secondary text-xs font-black uppercase tracking-wider">
                 {enriched.primary_muscle_group}
               </span>
 
               {isMainInScheda && (
                 <Tooltip text="Questo esercizio è già incluso nella tua scheda di allenamento">
-                  <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 text-[10px] font-black uppercase tracking-wider flex items-center gap-1 cursor-help">
+                  <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 text-xs font-black uppercase tracking-wider flex items-center gap-1 cursor-help">
                     <Check size={11} />
                     <span>In Scheda</span>
                   </span>
@@ -284,7 +284,7 @@ export const ExerciseDetailModal = ({ exercise, onClose, allExercises = [], onSe
                           </h4>
                           {isSimInScheda && (
                             <Tooltip text="Questo esercizio è già incluso nella tua scheda">
-                              <span className="px-1.5 py-0.5 rounded-md bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-[9px] font-bold flex items-center gap-0.5">
+                              <span className="px-1.5 py-0.5 rounded-md bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-xs font-bold flex items-center gap-0.5">
                                 <Check size={10} />
                                 <span>In Scheda</span>
                               </span>
@@ -293,11 +293,11 @@ export const ExerciseDetailModal = ({ exercise, onClose, allExercises = [], onSe
                         </div>
                         <div className="flex items-center gap-1.5">
                           {/* Tag Attrezzatura */}
-                          <span className="px-2 py-0.5 rounded-md bg-surface-secondary text-[9px] font-bold text-primary border border-primary/20">
+                          <span className="px-2 py-0.5 rounded-md bg-surface-secondary text-xs font-bold text-primary border border-primary/20">
                             {simEx.equipment}
                           </span>
                           {/* Tag Gruppo Muscolare */}
-                          <span className="px-2 py-0.5 rounded-md bg-surface-secondary text-[9px] font-bold text-text-secondary border border-surface-tertiary">
+                          <span className="px-2 py-0.5 rounded-md bg-surface-secondary text-xs font-bold text-text-secondary border border-surface-tertiary">
                             {simEx.primary_muscle_group}
                           </span>
                         </div>
@@ -323,7 +323,7 @@ export const ExerciseDetailModal = ({ exercise, onClose, allExercises = [], onSe
           >
             Chiudi Dettaglio
           </button>
-          <div className="text-[10px] text-text-tertiary">
+          <div className="text-xs text-text-tertiary">
             Illustrazioni esecuzione a cura di <a href="https://repdb.co" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">RepDB</a>
           </div>
         </div>

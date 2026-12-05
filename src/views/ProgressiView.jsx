@@ -251,7 +251,7 @@ export const ProgressiView = ({
             <h3 className="text-base font-black text-white leading-tight">
               {user?.email ? user.email.split('@')[0] : 'Il mio Profilo'}
             </h3>
-            <p className="text-[11px] font-medium text-text-secondary">
+            <p className="text-xs font-medium text-text-secondary">
               {user?.email || 'Atleta OneMore'}
             </p>
           </div>
@@ -270,7 +270,7 @@ export const ProgressiView = ({
       {/* HEADER PROGRESSI */}
       <div className="flex items-center justify-between mb-4">
         <div>
-          <span className="text-[10px] font-black text-primary uppercase tracking-widest block flex items-center gap-2">
+          <span className="text-xs font-black text-primary uppercase tracking-widest block flex items-center gap-2">
             <Activity size={14} /> Progressi & Analisi
           </span>
           <h2 className="text-2xl font-black text-text-primary capitalize tracking-tight mt-1">
@@ -289,7 +289,7 @@ export const ProgressiView = ({
       >
         <div className="flex items-center justify-between">
           <div>
-            <span className="text-[10px] font-black uppercase tracking-widest text-primary flex items-center gap-1.5">
+            <span className="text-xs font-black uppercase tracking-widest text-primary flex items-center gap-1.5">
               <TrendingUp size={14} /> PROGRESSIONE GENERALE (KPI)
             </span>
             <div className="flex items-baseline gap-2 mt-1">
@@ -300,7 +300,7 @@ export const ProgressiView = ({
                 ({analytics.totalDeltaKgSum >= 0 ? `+${analytics.totalDeltaKgSum} kg` : `${analytics.totalDeltaKgSum} kg`} totali)
               </span>
             </div>
-            <p className="text-[11px] text-text-secondary mt-1 font-medium">
+            <p className="text-xs text-text-secondary mt-1 font-medium">
               Tocca qui per lo <strong className="text-white">Zoom dei gruppi muscolari</strong> e singoli esercizi 🔍
             </p>
           </div>
@@ -320,7 +320,7 @@ export const ProgressiView = ({
             </span>
           </div>
           {pendingSuggestionsCount > 0 && (
-            <span className="px-2.5 py-0.5 rounded-full bg-spotter text-black text-[10px] font-black uppercase">
+            <span className="px-2.5 py-0.5 rounded-full bg-spotter text-black text-xs font-black uppercase">
               {pendingSuggestionsCount} Modifiche
             </span>
           )}
@@ -358,7 +358,7 @@ export const ProgressiView = ({
         </div>
         
         <div className="grid grid-cols-7 gap-2 text-center mb-3">
-          {weekdays.map(d => <span key={d} className="text-[10px] font-black text-text-tertiary uppercase">{d}</span>)}
+          {weekdays.map(d => <span key={d} className="text-xs font-black text-text-tertiary uppercase">{d}</span>)}
         </div>
 
         <div className="grid grid-cols-7 gap-2 text-center">
@@ -390,7 +390,7 @@ export const ProgressiView = ({
                 }`}
               >
                 <span className="text-xs font-mono font-black">{dayNum}</span>
-                {dailyLog && <span className="text-[7px] font-black uppercase">{dailyLog.dayName}</span>}
+                {dailyLog && <span className="text-xs font-black uppercase">{dailyLog.dayName}</span>}
               </button>
             );
           })}
@@ -402,7 +402,7 @@ export const ProgressiView = ({
         <Card className="p-4">
           <div className="flex items-center gap-2 mb-2 text-text-secondary">
             <Dumbbell size={16} />
-            <span className="text-[10px] font-black uppercase">Sessioni</span>
+            <span className="text-xs font-black uppercase">Sessioni</span>
           </div>
           <span className="text-3xl font-black text-white">{sessioniMensili}</span>
         </Card>
@@ -410,7 +410,7 @@ export const ProgressiView = ({
         <Card className="p-4">
           <div className="flex items-center gap-2 mb-2 text-primary">
             <TrendingUp size={16} />
-            <span className="text-[10px] font-black uppercase">Chili Sollevati</span>
+            <span className="text-xs font-black uppercase">Chili Sollevati</span>
           </div>
           <span className="text-2xl font-black text-primary">{chiliMensili.toLocaleString('it-IT')} <span className="text-xs font-sans text-text-secondary">kg</span></span>
         </Card>
@@ -424,7 +424,7 @@ export const ProgressiView = ({
               <Trophy size={16} className="text-yellow-400" />
               <h4 className="text-xs font-black uppercase tracking-wider">Top Record di Carico</h4>
             </div>
-            <span className="text-[10px] font-bold text-text-tertiary uppercase">Max Peso</span>
+            <span className="text-xs font-bold text-text-tertiary uppercase">Max Peso</span>
           </div>
 
           <div className="space-y-2">
@@ -450,7 +450,7 @@ export const ProgressiView = ({
           <div className="space-y-4 max-h-[75vh] overflow-y-auto pr-1">
             <div className="flex items-center justify-between bg-surface p-3 rounded-2xl border border-surface-tertiary">
               <div>
-                <span className="text-[10px] font-bold uppercase text-primary block">{selectedLog.schedaName}</span>
+                <span className="text-xs font-bold uppercase text-primary block">{selectedLog.schedaName}</span>
                 <span className="text-xs font-medium text-text-secondary">
                   {new Date(selectedLog.date).toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' })}
                 </span>
@@ -458,25 +458,25 @@ export const ProgressiView = ({
               <div className="flex items-center gap-3">
                 <div className="text-right">
                   <span className="text-xs font-mono font-black text-white block">{selectedLog.durationMinutes || 0} min</span>
-                  <span className="text-[9px] text-text-tertiary uppercase">Durata</span>
+                  <span className="text-xs text-text-tertiary uppercase">Durata</span>
                 </div>
                 <div className="text-right border-l border-surface-tertiary pl-3">
                   <span className="text-xs font-mono font-black text-primary block">{selectedLog.tonnage || 0} kg</span>
-                  <span className="text-[9px] text-text-tertiary uppercase">Volume</span>
+                  <span className="text-xs text-text-tertiary uppercase">Volume</span>
                 </div>
               </div>
             </div>
 
             {/* LISTA ESERCIZI REGISTRATI NEL LOG */}
             <div className="space-y-2">
-              <span className="text-[10px] font-black uppercase text-text-secondary tracking-widest block">
+              <span className="text-xs font-black uppercase text-text-secondary tracking-widest block">
                 Esercizi Sollevati ({selectedLog.exercisesData?.length || 0})
               </span>
               {(selectedLog.exercisesData || []).map((ex, idx) => (
                 <div key={idx} className="p-3 bg-surface p-3 rounded-2xl border border-surface-tertiary flex items-center justify-between">
                   <div>
                     <h5 className="font-bold text-white text-xs leading-tight">{ex.name}</h5>
-                    <p className="text-[10px] font-mono text-primary mt-0.5">
+                    <p className="text-xs font-mono text-primary mt-0.5">
                       {ex.sets} set × {ex.reps} rip @ {ex.weight} kg
                     </p>
                   </div>
@@ -500,7 +500,7 @@ export const ProgressiView = ({
                   <RefreshCw size={16} />
                   AGGIORNA SCHEDA ATTIVA ({selectedLog.dayName})
                 </Button>
-                <p className="text-[9px] text-text-tertiary text-center mt-2">
+                <p className="text-xs text-text-tertiary text-center mt-2">
                   Imposta gli esercizi e i pesi di questa sessione come base per la giornata {selectedLog.dayName} della tua scheda attiva.
                 </p>
               </div>
@@ -523,13 +523,13 @@ export const ProgressiView = ({
                 <span className="text-xs font-mono font-black text-primary block">
                   {analytics.avgProgressionPct >= 0 ? `+${analytics.avgProgressionPct.toFixed(1)}%` : `${analytics.avgProgressionPct.toFixed(1)}%`}
                 </span>
-                <span className="text-[9px] text-text-tertiary uppercase font-bold">Media Progressione</span>
+                <span className="text-xs text-text-tertiary uppercase font-bold">Media Progressione</span>
               </div>
               <div className="text-center p-2 bg-surface-secondary rounded-xl">
                 <span className="text-xs font-mono font-black text-emerald-400 block">
                   {analytics.totalDeltaKgSum >= 0 ? `+${analytics.totalDeltaKgSum} kg` : `${analytics.totalDeltaKgSum} kg`}
                 </span>
-                <span className="text-[9px] text-text-tertiary uppercase font-bold">Incremento Carichi</span>
+                <span className="text-xs text-text-tertiary uppercase font-bold">Incremento Carichi</span>
               </div>
             </div>
 
@@ -539,7 +539,7 @@ export const ProgressiView = ({
                 <button
                   key={group}
                   onClick={() => setSelectedMuscleFilter(group)}
-                  className={`px-3 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-wider whitespace-nowrap transition-all ${
+                  className={`px-3 py-1.5 rounded-xl text-xs font-black uppercase tracking-wider whitespace-nowrap transition-all ${
                     selectedMuscleFilter === group
                       ? 'bg-primary text-black shadow-md'
                       : 'bg-surface border border-surface-tertiary text-text-secondary hover:text-white'
@@ -565,24 +565,24 @@ export const ProgressiView = ({
                       <div key={idx} className="p-3.5 bg-surface-secondary rounded-2xl border border-surface-tertiary space-y-2">
                         <div className="flex items-start justify-between gap-2">
                           <div>
-                            <span className="text-[9px] font-black uppercase tracking-widest text-primary bg-primary/10 px-2 py-0.5 rounded-md border border-primary/20">
+                            <span className="text-xs font-black uppercase tracking-widest text-primary bg-primary/10 px-2 py-0.5 rounded-md border border-primary/20">
                               {ex.muscle}
                             </span>
                             <h4 className="text-sm font-black text-white leading-tight mt-1">{ex.name}</h4>
                           </div>
-                          <Badge variant="default" className="font-mono text-[10px]">
+                          <Badge variant="default" className="font-mono text-xs">
                             {ex.historyCount} sessioni
                           </Badge>
                         </div>
 
                         <div className="flex items-center justify-between pt-2 border-t border-surface-tertiary/50">
                           <div>
-                            <span className="text-[10px] text-text-tertiary uppercase font-bold block">Carico Attuale</span>
+                            <span className="text-xs text-text-tertiary uppercase font-bold block">Carico Attuale</span>
                             <span className="text-sm font-mono font-black text-white">{ex.latestWeight} kg</span>
                           </div>
 
                           <div className="text-right">
-                            <span className="text-[10px] text-text-tertiary uppercase font-bold block">Variazione</span>
+                            <span className="text-xs text-text-tertiary uppercase font-bold block">Variazione</span>
                             {ex.previousWeight !== null ? (
                               <div className="flex items-center justify-end gap-1 font-mono text-xs font-black">
                                 <span className={ex.deltaKg >= 0 ? 'text-emerald-400' : 'text-red-400'}>
@@ -593,7 +593,7 @@ export const ProgressiView = ({
                                 </span>
                               </div>
                             ) : (
-                              <span className="text-[10px] font-mono text-text-tertiary">Prima sessione</span>
+                              <span className="text-xs font-mono text-text-tertiary">Prima sessione</span>
                             )}
                           </div>
                         </div>

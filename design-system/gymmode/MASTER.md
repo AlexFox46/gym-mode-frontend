@@ -16,9 +16,11 @@
 
 ### Tipografia & Testo
 - `text-text-primary` (`#FFFFFF`): Titoli H1/H2, dati numerici principali, etichette attive.
-- `text-text-secondary` (`#A3A3A3`): Sottotitoli, etichette secondarie, testi descrittivi.
-- `text-text-tertiary` (`#737373`): Placeholder, unità di misura, metadati secondari.
-- `text-text-muted` (`#525252`): Elementi disabilitati o d'archivio.
+- `text-text-secondary` (`#B8B8B8`): Sottotitoli, etichette secondarie, testi descrittivi (~9:1 su surface).
+- `text-text-tertiary` (`#999999`): Placeholder, unità di misura, metadati secondari (~6.5:1).
+- `text-text-muted` (`#8A8A8A`): Elementi disabilitati o d'archivio (~5.5:1).
+
+> Tutti i colori di testo rispettano il contrasto minimo WCAG AA di 4.5:1 su `surface` e `surface-secondary`.
 
 ### Brand & Accenti
 - `primary` (`#FF5722`): Arancio Energetico GymMode — CTA primarie, focus ring, stati attivi.
@@ -43,7 +45,9 @@
   - Feedback tattile su ogni tap: `active:scale-[0.97]` o `active:opacity-80`
 - **Tipografia Standard:**
   - Titoli di sezione: `font-black uppercase tracking-wider`
-  - Etichette piccolissime: `text-[10px] uppercase font-black tracking-widest`
+  - Etichette piccole: `text-xs uppercase font-black tracking-widest` (14px)
+  - **Scala dimensioni** (interlinea sempre 1.4–1.5): `text-xs` 14px (didascalie/etichette, mai paragrafi), `text-sm` 16px, `text-base` 18px (paragrafi principali), `text-lg` 20px, `text-xl` 24px, `text-2xl` 28px.
+  - **Vietato** usare dimensioni arbitrarie `text-[Npx]` sotto i 14px.
   - Dati numerici (Kg, Reps, Timer): `font-mono font-black`
 
 ---

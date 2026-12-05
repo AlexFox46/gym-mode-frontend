@@ -99,7 +99,7 @@ export const LoginView = ({ onLoginSuccess }) => {
           <form onSubmit={isForgot ? handleForgot : handleAuth} className="space-y-4">
             {/* Input Email */}
             <div className="flex flex-col gap-1">
-              <label className="text-[10px] font-bold text-neutral-400 uppercase tracking-wider">Email</label>
+              <label className="text-xs font-bold text-neutral-400 uppercase tracking-wider">Email</label>
               <input
                 type="email"
                 autoComplete="email"
@@ -113,7 +113,7 @@ export const LoginView = ({ onLoginSuccess }) => {
             {/* Input Password */}
             {!isForgot && (<>
             <div className="flex flex-col gap-1">
-              <label className="text-[10px] font-bold text-neutral-400 uppercase tracking-wider">Password</label>
+              <label className="text-xs font-bold text-neutral-400 uppercase tracking-wider">Password</label>
               <input
                 type="password"
                 autoComplete={isRegistering ? 'new-password' : 'current-password'}

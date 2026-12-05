@@ -38,7 +38,7 @@ export const SpotterView = ({
         <div>
           <div className="flex items-center gap-2 mb-1">
             <Sparkles size={16} className="text-spotter animate-pulse" />
-            <span className="text-[10px] font-black text-spotter uppercase tracking-widest">
+            <span className="text-xs font-black text-spotter uppercase tracking-widest">
               ASSISTENTE INTELLIGENTE
             </span>
           </div>
@@ -56,11 +56,11 @@ export const SpotterView = ({
           
           <div className="flex justify-between items-center mb-3">
             <div>
-              <span className="text-[10px] font-bold text-text-secondary uppercase tracking-wider block">Scheda Monitorata</span>
+              <span className="text-xs font-bold text-text-secondary uppercase tracking-wider block">Scheda Monitorata</span>
               <h3 className="text-lg font-black text-white">{schedaAttiva.name}</h3>
             </div>
             {/* Tag Obiettivo Pulito e Corto */}
-            <span className="px-3 py-1 rounded-full bg-spotter/20 border border-spotter/40 text-spotter text-[10px] font-black uppercase tracking-wider">
+            <span className="px-3 py-1 rounded-full bg-spotter/20 border border-spotter/40 text-spotter text-xs font-black uppercase tracking-wider">
               {goalLabels[currentGoal]}
             </span>
           </div>
@@ -90,7 +90,7 @@ export const SpotterView = ({
             Suggerimenti Ciclo
           </h2>
           {pendingSuggestions.length > 0 && (
-            <span className="px-2.5 py-0.5 rounded-full bg-spotter text-black text-[10px] font-black uppercase">
+            <span className="px-2.5 py-0.5 rounded-full bg-spotter text-black text-xs font-black uppercase">
               {pendingSuggestions.length} Modifiche
             </span>
           )}
@@ -100,7 +100,7 @@ export const SpotterView = ({
           <div className="border-2 border-dashed border-surface-tertiary rounded-3xl p-6 text-center space-y-2">
             <ShieldCheck size={32} className="text-spotter/60 mx-auto" />
             <p className="text-xs font-bold text-white">Nessun adeguamento necessario per ora</p>
-            <p className="text-[11px] text-text-secondary">
+            <p className="text-xs text-text-secondary">
               Lo Spotter raccoglie i tuoi dati per proporti consigli dopo 4 sessioni.
             </p>
           </div>
@@ -114,7 +114,7 @@ export const SpotterView = ({
                   Adeguamento Globale Scheda
                 </span>
               </div>
-              <span className="text-[10px] text-text-tertiary font-mono">
+              <span className="text-xs text-text-tertiary font-mono">
                 {pendingSuggestions.length} Modifiche
               </span>
             </div>
@@ -147,7 +147,7 @@ export const SpotterView = ({
       {/* INFO SPOTTER (TESTO SNELLITO) */}
       <Card className="bg-surface-secondary/60 border-surface-tertiary p-4 space-y-1.5">
         <h4 className="text-xs font-black text-spotter uppercase tracking-wider">Come funziona lo Spotter</h4>
-        <p className="text-[11px] text-text-secondary leading-relaxed">
+        <p className="text-xs text-text-secondary leading-relaxed">
           Confronta carichi e fatica percepita ogni 4 settimane per proporti adeguamenti sicuri sul volume e sui pesi.
         </p>
       </Card>
@@ -192,10 +192,10 @@ export const SpotterView = ({
               {(suggestionsByDay[activeDetailDay] || []).map((sug) => (
                 <Card key={sug.id} className="bg-surface border-spotter/30 p-4 space-y-3">
                   <div className="flex justify-between items-center">
-                    <span className="text-[10px] font-black text-spotter uppercase tracking-wider">
+                    <span className="text-xs font-black text-spotter uppercase tracking-wider">
                       Modifica Proposta
                     </span>
-                    <span className="text-[10px] text-text-tertiary">
+                    <span className="text-xs text-text-tertiary">
                       {new Date(sug.created_at).toLocaleDateString('it-IT')}
                     </span>
                   </div>
@@ -209,7 +209,7 @@ export const SpotterView = ({
                       onClick={() => {
                         if (onApplySuggestion) onApplySuggestion(sug.id);
                       }}
-                      className="flex-1 py-2 px-3 rounded-xl bg-spotter/20 border border-spotter/40 text-spotter font-black text-[11px] uppercase tracking-wider flex items-center justify-center gap-1 active:scale-95 transition-all"
+                      className="flex-1 py-2 px-3 rounded-xl bg-spotter/20 border border-spotter/40 text-spotter font-black text-xs uppercase tracking-wider flex items-center justify-center gap-1 active:scale-95 transition-all"
                     >
                       <CheckCircle size={13} /> Accetta
                     </button>
@@ -217,7 +217,7 @@ export const SpotterView = ({
                       onClick={() => {
                         if (onDismissSuggestion) onDismissSuggestion(sug.id);
                       }}
-                      className="py-2 px-3 rounded-xl bg-surface-tertiary text-text-secondary font-bold text-[11px] uppercase tracking-wider flex items-center justify-center gap-1 hover:text-white active:scale-95 transition-all"
+                      className="py-2 px-3 rounded-xl bg-surface-tertiary text-text-secondary font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1 hover:text-white active:scale-95 transition-all"
                     >
                       <XCircle size={13} /> Ignora
                     </button>

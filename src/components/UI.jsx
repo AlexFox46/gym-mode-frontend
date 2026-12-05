@@ -38,7 +38,7 @@ export const Button = ({
   };
 
   const sizes = {
-    small: "h-[44px] px-4 text-[11px]",
+    small: "h-[44px] px-4 text-xs",
     medium: "h-[52px] px-6 text-xs",
     large: "h-[60px] px-8 text-sm",
   };
@@ -75,7 +75,7 @@ export const Card = ({ children, className = '', ...props }) => (
 export const Stepper = ({ label, value, onChange, step = 1, unit = '', min = 0 }) => {
   return (
     <div className="flex justify-between items-center bg-surface-secondary p-3.5 rounded-2xl border border-surface-tertiary">
-      {label && <span className="text-[10px] font-black text-text-secondary uppercase tracking-widest">{label}</span>}
+      {label && <span className="text-xs font-black text-text-secondary uppercase tracking-widest">{label}</span>}
       <div className="flex items-center gap-4 w-full justify-between sm:w-auto sm:justify-end">
         <button 
           type="button"
@@ -84,7 +84,7 @@ export const Stepper = ({ label, value, onChange, step = 1, unit = '', min = 0 }
           className="w-12 h-12 rounded-xl bg-surface-tertiary flex items-center justify-center font-black text-white hover:bg-surface-hover active:scale-90 transition-all min-h-[48px] min-w-[48px]"
         >–</button>
         <span className="w-20 text-center font-mono font-black text-xl text-text-primary select-none">
-          {value}<span className="text-[10px] ml-1 text-text-tertiary font-sans">{unit}</span>
+          {value}<span className="text-xs ml-1 text-text-tertiary font-sans">{unit}</span>
         </span>
         <button 
           type="button"
@@ -115,7 +115,7 @@ export const Toggle = ({ checked, onChange }) => (
 // ==========================================
 export const Input = ({ label, error, className = '', ...props }) => (
   <div className="flex flex-col gap-1.5 w-full">
-    {label && <label className="text-[10px] font-black text-text-secondary uppercase tracking-widest">{label}</label>}
+    {label && <label className="text-xs font-black text-text-secondary uppercase tracking-widest">{label}</label>}
     <input 
       className={`h-[52px] px-4 bg-surface-secondary border border-surface-tertiary rounded-xl text-text-primary text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary placeholder:text-text-tertiary transition-all ${error ? 'border-feedback-error' : ''} ${className}`}
       {...props}
@@ -126,7 +126,7 @@ export const Input = ({ label, error, className = '', ...props }) => (
 
 export const Select = ({ label, options = [], className = '', ...props }) => (
   <div className="flex flex-col gap-1.5 w-full">
-    {label && <label className="text-[10px] font-black text-text-secondary uppercase tracking-widest">{label}</label>}
+    {label && <label className="text-xs font-black text-text-secondary uppercase tracking-widest">{label}</label>}
     <select 
       className={`h-[52px] px-4 bg-surface-secondary border border-surface-tertiary rounded-xl text-text-primary text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all ${className}`}
       {...props}
@@ -154,7 +154,7 @@ export const Badge = ({ children, variant = 'default', className = '' }) => {
   };
 
   return (
-    <span className={`inline-flex items-center px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider ${variants[variant]} ${className}`}>
+    <span className={`inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-black uppercase tracking-wider ${variants[variant]} ${className}`}>
       {children}
     </span>
   );
@@ -239,7 +239,7 @@ export const Tooltip = ({ text, children, position = 'top' }) => {
         {children}
       </div>
       {isOpen && (
-        <div className={`absolute z-[100] px-3 py-1.5 rounded-xl bg-surface-tertiary text-white text-[11px] font-bold shadow-2xl border border-white/10 whitespace-nowrap pointer-events-none transition-all ${
+        <div className={`absolute z-[100] px-3 py-1.5 rounded-xl bg-surface-tertiary text-white text-xs font-bold shadow-2xl border border-white/10 whitespace-nowrap pointer-events-none transition-all ${
           position === 'top' ? 'bottom-full mb-2 left-1/2 -translate-x-1/2' : 'top-full mt-2 left-1/2 -translate-x-1/2'
         }`}>
           {text}

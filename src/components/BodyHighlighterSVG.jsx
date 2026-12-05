@@ -105,7 +105,7 @@ export default function BodyHighlighterSVG({
         
         {/* VISTA ANTERIORE (FRONT) */}
         <div className="flex flex-col items-center h-full relative flex-1 max-w-[130px]">
-          <span className="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-1">
+          <span className="text-xs font-black uppercase tracking-widest text-slate-400 mb-1">
             Fronte
           </span>
           <svg
@@ -129,7 +129,7 @@ export default function BodyHighlighterSVG({
 
         {/* VISTA POSTERIORE (BACK) */}
         <div className="flex flex-col items-center h-full relative flex-1 max-w-[130px]">
-          <span className="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-1">
+          <span className="text-xs font-black uppercase tracking-widest text-slate-400 mb-1">
             Retro
           </span>
           <svg
@@ -153,14 +153,14 @@ export default function BodyHighlighterSVG({
       {/* Footer con Muscolo Target E Legenda Accoppiata */}
       <div className="w-full mt-1 pt-2 border-t border-slate-800/80 flex items-center justify-between px-2 text-center">
         <div className="flex items-center gap-1.5">
-          <span className="text-[10px] text-slate-400 font-medium">Target:</span>
-          <span className="text-[11px] font-black uppercase text-orange-400 bg-orange-500/10 px-2 py-0.5 rounded border border-orange-500/30 tracking-wider">
+          <span className="text-xs text-slate-400 font-medium">Target:</span>
+          <span className="text-xs font-black uppercase text-orange-400 bg-orange-500/10 px-2 py-0.5 rounded border border-orange-500/30 tracking-wider">
             {primaryMuscle || 'Petto'}
           </span>
         </div>
 
         {/* Legenda Muscoli */}
-        <div className="flex items-center gap-2.5 text-[10px] font-bold">
+        <div className="flex items-center gap-2.5 text-xs font-bold">
           <span className="flex items-center gap-1 text-orange-400">
             <span className="w-2 h-2 rounded-full bg-orange-500"></span> Primario
           </span>
