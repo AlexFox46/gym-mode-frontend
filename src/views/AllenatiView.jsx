@@ -242,11 +242,23 @@ export const AllenatiView = ({ settings, schedaAttiva, onWorkoutComplete, onNavi
   }, [exerciseIndex, currentExercise?.name]);
 
   // Gestione Timer Recupero con Suono e Vibrazione alla fine
+  // Il conteggio si basa sull'orario di fine (non sui tick) così resta corretto
+  // anche se il browser sospende il JS quando l'app va in background.
+  const restEndAtRef = useRef(null);
   useEffect(() => {
     let interval = null;
+    let onVisible = null;
     if (isRestActive && restTime > 0) {
-      interval = setInterval(() => setRestTime(prev => prev - 1), 1000);
+      if (!restEndAtRef.current) restEndAtRef.current = Date.now() + restTime * 1000;
+      const tick = () => {
+        const remaining = Math.max(0, Math.ceil((restEndAtRef.current - Date.now()) / 1000));
+        setRestTime(prev => (prev === remaining ? prev : remaining));
+      };
+      interval = setInterval(tick, 500);
+      onVisible = () => { if (document.visibilityState === 'visible') tick(); };
+      document.addEventListener('visibilitychange', onVisible);
     } else if (restTime <= 0 && isRestActive) {
+      restEndAtRef.current = null;
       setIsRestActive(false);
       playTimerSound();
       triggerHaptic([200, 100, 200, 100, 200]);
@@ -259,21 +271,38 @@ export const AllenatiView = ({ settings, schedaAttiva, onWorkoutComplete, onNavi
       } else {
         setRestTime(exerciseRest);
       }
+    } else {
+      restEndAtRef.current = null;
     }
-    return () => clearInterval(interval);
+    return () => {
+      clearInterval(interval);
+      if (onVisible) document.removeEventListener('visibilitychange', onVisible);
+    };
   }, [isRestActive, restTime, exerciseRest, pendingNextExercise]);
 
   // Timer della durata totale dell'allenamento
+  // Basato sull'orario reale (non sui tick) così non perde tempo se l'app va in background.
+  const elapsedRef = useRef(elapsedWorkoutSeconds);
+  elapsedRef.current = elapsedWorkoutSeconds;
   useEffect(() => {
     let timer = null;
+    let onVisible = null;
     if (isWorkoutStarted) {
-      timer = setInterval(() => {
-        setElapsedWorkoutSeconds(prev => prev + 1);
-      }, 1000);
+      const anchor = Date.now() - elapsedRef.current * 1000;
+      const tick = () => {
+        const secs = Math.max(0, Math.floor((Date.now() - anchor) / 1000));
+        setElapsedWorkoutSeconds(prev => (prev === secs ? prev : secs));
+      };
+      timer = setInterval(tick, 500);
+      onVisible = () => { if (document.visibilityState === 'visible') tick(); };
+      document.addEventListener('visibilitychange', onVisible);
     } else {
       setElapsedWorkoutSeconds(0);
     }
-    return () => clearInterval(timer);
+    return () => {
+      clearInterval(timer);
+      if (onVisible) document.removeEventListener('visibilitychange', onVisible);
+    };
   }, [isWorkoutStarted]);
 
   // =========================================================================
