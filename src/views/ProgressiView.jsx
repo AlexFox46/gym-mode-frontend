@@ -252,7 +252,7 @@ export const ProgressiView = ({
               {user?.email ? user.email.split('@')[0] : 'Il mio Profilo'}
             </h3>
             <p className="text-[11px] font-medium text-text-secondary">
-              {user?.email || 'Atleta Gym Mode'}
+              {user?.email || 'Atleta OneMore'}
             </p>
           </div>
         </div>

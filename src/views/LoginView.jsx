@@ -85,8 +85,8 @@ export const LoginView = ({ onLoginSuccess }) => {
       <div className="w-full max-w-[380px] mx-auto space-y-6">
         {/* Brand Header */}
         <div className="text-center">
-          <span className="text-4xl">🏋️‍♂️</span>
-          <h1 className="text-2xl font-black text-neutral-950 dark:text-white mt-2 tracking-tight">GYM MODE</h1>
+          <img src={`${process.env.PUBLIC_URL}/logo192.png`} alt="OneMore" className="w-20 h-20 mx-auto rounded-2xl" />
+          <h1 className="text-2xl font-black text-neutral-950 dark:text-white mt-3 tracking-tight">OneMore</h1>
           <p className="text-xs text-neutral-500 uppercase tracking-widest mt-1">One-Hand Training Log</p>
         </div>
 
