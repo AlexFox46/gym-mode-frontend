@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { supabase } from '../supabaseClient';
-import { Button } from '../components/UI';
+import { Button, PasswordInput } from '../components/UI';
 
 export const ResetPasswordView = ({ onDone }) => {
   const [password, setPassword] = useState('');
@@ -46,11 +46,11 @@ export const ResetPasswordView = ({ onDone }) => {
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="flex flex-col gap-1">
               <label className={labelCls}>Nuova password</label>
-              <input type="password" autoComplete="new-password" placeholder="••••••••" value={password} onChange={(e) => setPassword(e.target.value)} className={inputCls} />
+              <PasswordInput autoComplete="new-password" placeholder="••••••••" value={password} onChange={(e) => setPassword(e.target.value)} className={inputCls} />
             </div>
             <div className="flex flex-col gap-1">
               <label className={labelCls}>Conferma password</label>
-              <input type="password" autoComplete="new-password" placeholder="••••••••" value={confirm} onChange={(e) => setConfirm(e.target.value)} className={inputCls} />
+              <PasswordInput autoComplete="new-password" placeholder="••••••••" value={confirm} onChange={(e) => setConfirm(e.target.value)} className={inputCls} />
             </div>
             {errorMsg && (
               <div className="p-3 bg-red-50 border border-red-200 text-red-600 rounded-md text-xs font-semibold leading-tight">{errorMsg}</div>

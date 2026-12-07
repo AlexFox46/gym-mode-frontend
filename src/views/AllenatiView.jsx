@@ -3,6 +3,7 @@ import { Button, Stepper, Card, Modal, Toast } from '../components/UI';
 import { BookOpen, Repeat2, Play, CheckCircle2, XCircle, Clock, Dumbbell, ArrowLeft, Plus, Info, Pencil, Sparkles, X } from 'lucide-react';
 import { fetchExerciseAlternatives } from '../services/supabaseServices';
 import { ExerciseDetailModal } from '../components/ExerciseDetailModal';
+import { useBackHandler } from '../hooks/useBackStack';
 
 // ============================================================================
 // HELPER: Timer Orologio iPhone via Comandi Rapidi (Shortcuts)
@@ -64,7 +65,7 @@ const clearWorkoutState = () => {
 // ============================================================================
 // COMPONENTE PRINCIPALE
 // ============================================================================
-export const AllenatiView = ({ settings, schedaAttiva, onWorkoutComplete, onNavigateToSchede, userId, storico = [] }) => {
+export const AllenatiView = ({ settings, schedaAttiva, onWorkoutComplete, onNavigateToSchede, userId, storico = [], isActiveTab = true }) => {
   // Caricamento sincrono immediato dallo stato salvato su localStorage
   const savedStateRef = useRef(null);
   if (savedStateRef.current === null && typeof window !== 'undefined') {
@@ -376,6 +377,17 @@ export const AllenatiView = ({ settings, schedaAttiva, onWorkoutComplete, onNavi
   const handleCancelWorkout = () => {
     setShowCancelModal(true);
   };
+
+  // Swipe-back: l'ordine di dichiarazione conta solo all'avvio; di norma vince l'ultima schermata aperta.
+  // Durante l'allenamento lo swipe apre la conferma di annullamento (mai annulla direttamente).
+  useBackHandler(isActiveTab && isWorkoutStarted, handleCancelWorkout);
+  useBackHandler(isActiveTab && !!detailDay, () => setDetailDay(null));
+  useBackHandler(isActiveTab && showExercisePicker, () => setShowExercisePicker(false));
+  useBackHandler(isActiveTab && showAlternatives, () => setShowAlternatives(false));
+  useBackHandler(isActiveTab && !!detailModalExercise, () => setDetailModalExercise(null));
+  useBackHandler(isActiveTab && showFeedbackModal, () => setShowFeedbackModal(false));
+  useBackHandler(isActiveTab && showOverwriteModal, () => setShowOverwriteModal(false));
+  useBackHandler(isActiveTab && showCancelModal, () => setShowCancelModal(false));
 
   // Fetch alternative da Supabase con Fallback
   const handleOpenAlternatives = async () => {

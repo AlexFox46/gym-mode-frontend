@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { supabase } from '../supabaseClient';
-import { Button } from '../components/UI';
+import { Button, PasswordInput } from '../components/UI';
 
 export const LoginView = ({ onLoginSuccess }) => {
   const [email, setEmail] = useState('');
@@ -114,8 +114,7 @@ export const LoginView = ({ onLoginSuccess }) => {
             {!isForgot && (<>
             <div className="flex flex-col gap-1">
               <label className="text-xs font-bold text-neutral-400 uppercase tracking-wider">Password</label>
-              <input
-                type="password"
+              <PasswordInput
                 autoComplete={isRegistering ? 'new-password' : 'current-password'}
                 placeholder="••••••••"
                 value={password}

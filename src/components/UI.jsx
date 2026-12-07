@@ -1,5 +1,5 @@
 import React from 'react';
-import { X, CheckCircle, AlertCircle, Info } from 'lucide-react';
+import { X, CheckCircle, AlertCircle, Info, Eye, EyeOff } from 'lucide-react';
 
 // ==========================================
 // 1. BUTTON (Bottone Tattile High-Contrast)
@@ -123,6 +123,32 @@ export const Input = ({ label, error, className = '', ...props }) => (
     {error && <span className="text-xs text-feedback-error font-medium">{error}</span>}
   </div>
 );
+
+// Input password con occhio per mostrare/nascondere il testo.
+// `className` si applica all'<input>; il padding a destra è aggiunto per l'icona.
+export const PasswordInput = ({ className = '', ...props }) => {
+  const [visible, setVisible] = React.useState(false);
+  return (
+    <div className="relative w-full">
+      <input
+        {...props}
+        type={visible ? 'text' : 'password'}
+        className={`${className} w-full pr-12`}
+      />
+      <button
+        type="button"
+        aria-label={visible ? 'Nascondi password' : 'Mostra password'}
+        aria-pressed={visible}
+        onMouseDown={(e) => e.preventDefault()}
+        onClick={() => setVisible((v) => !v)}
+        className="absolute right-0 top-0 h-full w-11 flex items-center justify-center text-neutral-400 hover:text-neutral-200 focus:outline-none focus:text-primary"
+      >
+        {visible ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+      </button>
+    </div>
+  );
+};
+
 
 export const Select = ({ label, options = [], className = '', ...props }) => (
   <div className="flex flex-col gap-1.5 w-full">

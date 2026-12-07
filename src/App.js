@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { supabase } from './supabaseClient';
 import { LoginView } from './views/LoginView';
 import { ResetPasswordView } from './views/ResetPasswordView';
@@ -16,6 +16,20 @@ import {
   fetchWorkoutLogs
 } from './services/supabaseServices';
 import { Toast } from './components/UI';
+import { BackStackProvider, useBackStack } from './hooks/useBackStack';
+import { useSwipeBack } from './hooks/useSwipeBack';
+
+// Aggancia il gesto swipe-back (da sinistra a destra) allo stack di back handler
+const SwipeBackListener = () => {
+  const backStack = useBackStack();
+  const targetRef = useRef(null);
+  useEffect(() => { targetRef.current = document.getElementById('app-main'); }, []);
+  useSwipeBack(() => backStack?.goBack(), {
+    canGoBack: () => backStack?.canGoBack(),
+    targetRef,
+  });
+  return null;
+};
 
 // Logger che si silenzia in produzione — nessuna info nei DevTools in prod
 const devLog = process.env.NODE_ENV === 'development' ? console.log : () => {};
@@ -180,6 +194,8 @@ function App() {
   if (!user) return <LoginView onLoginSuccess={(loggedInUser) => setUser(loggedInUser)} />;
 
   return (
+    <BackStackProvider>
+    <SwipeBackListener />
     <div className="app-container">
       {toast && (
         <Toast 
@@ -188,7 +204,7 @@ function App() {
           onClose={() => setToast(null)} 
         />
       )}
-      <main className="flex-1 overflow-y-auto pb-[calc(5rem+env(safe-area-inset-bottom,0px))]">
+      <main id="app-main" className="flex-1 overflow-y-auto pb-[calc(5rem+env(safe-area-inset-bottom,0px))]">
         <div className={activeTab === 'allenati' ? 'block' : 'hidden'}>
           <AllenatiView 
             settings={settings} 
@@ -197,6 +213,7 @@ function App() {
             onNavigateToSchede={handleNavigateToSchede}
             userId={user?.id}
             storico={storicoAllenamenti}
+            isActiveTab={activeTab === 'allenati'}
           />
         </div>
         <div className={activeTab === 'schede' ? 'block' : 'hidden'}>
@@ -209,6 +226,7 @@ function App() {
             userId={user?.id}
             editDay={editDay}
             setEditDay={setEditDay}
+            isActiveTab={activeTab === 'schede'}
           />
         </div>
         <div className={activeTab === 'spotter' ? 'block' : 'hidden'}>
@@ -228,6 +246,7 @@ function App() {
             setSchede={setLeMieSchede}
             setSchedaAttiva={setSchedaAttiva}
             onShowToast={(msg, type) => setToast({ message: msg, type })}
+            isActiveTab={activeTab === 'progressi'}
           />
         </div>
       </main>
@@ -307,6 +326,7 @@ function App() {
         </button>
       </nav>
     </div>
+    </BackStackProvider>
   );
 }
 

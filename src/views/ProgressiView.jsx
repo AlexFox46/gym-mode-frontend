@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Card, Button, Modal, Badge } from '../components/UI';
 import { Calendar as CalendarIcon, TrendingUp, Dumbbell, Activity, ChevronLeft, ChevronRight, User, Settings, Sparkles, Trophy, Clock, RefreshCw, CheckCircle2 } from 'lucide-react';
 import { SettingsView } from './SettingsView';
+import { useBackHandler } from '../hooks/useBackStack';
 import { updateSchedaRoutine } from '../services/supabaseServices';
 
 // Helper per ottenere data YYYY-MM-DD in timezone locale
@@ -122,7 +123,8 @@ export const ProgressiView = ({
   setSchede,
   setSchedaAttiva,
   onShowToast,
-  pendingSuggestionsCount = 0
+  pendingSuggestionsCount = 0,
+  isActiveTab = true
 }) => {
   const [subView, setSubView] = useState('main'); // 'main' | 'settings'
   const [currentDate, setCurrentDate] = useState(new Date());
@@ -132,6 +134,11 @@ export const ProgressiView = ({
   const [selectedMuscleFilter, setSelectedMuscleFilter] = useState('TUTTI');
 
   const analytics = calculateProgressionAnalytics(storico);
+
+  // Swipe-back (hook prima di qualsiasi return anticipato)
+  useBackHandler(isActiveTab && subView === 'settings', () => setSubView('main'));
+  useBackHandler(isActiveTab && !!selectedLog, () => setSelectedLog(null));
+  useBackHandler(isActiveTab && showProgressionModal, () => setShowProgressionModal(false));
 
   if (subView === 'settings') {
     return (

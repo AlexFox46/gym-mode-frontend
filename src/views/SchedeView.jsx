@@ -4,6 +4,7 @@ import { Card, Button, Stepper, Tooltip, Input, Select, Badge, Toast, EmptyState
 import { Plus, X, Edit2, Trash2, Dumbbell, GripVertical, ChevronUp, ChevronDown, Sparkles, Info, Check, Save, RotateCcw } from 'lucide-react';
 import { ExerciseDetailModal } from '../components/ExerciseDetailModal';
 import { EQUIPMENT_TYPES } from '../data/exerciseLibrary';
+import { useBackHandler } from '../hooks/useBackStack';
 
 // Logger che si silenzia in produzione
 const devLog = process.env.NODE_ENV === 'development' ? console.log : () => {};
@@ -17,7 +18,7 @@ const GOAL_OPTIONS = [
 
 const DRAFT_KEY = 'gym_scheda_draft';
 
-export const SchedeView = ({ schede, setSchede, schedaAttiva, setSchedaAttiva, esercizi = [], userId, editDay, setEditDay }) => {
+export const SchedeView = ({ schede, setSchede, schedaAttiva, setSchedaAttiva, esercizi = [], userId, editDay, setEditDay, isActiveTab = true }) => {
   const [viewState, setViewState] = useState('list');
   const [newSchedaName, setNewSchedaName] = useState('');
   const [newSchedaDays, setNewSchedaDays] = useState(2);
@@ -85,6 +86,18 @@ export const SchedeView = ({ schede, setSchede, schedaAttiva, setSchedaAttiva, e
   const clearDraft = () => {
     localStorage.removeItem(DRAFT_KEY);
   };
+
+  // Swipe-back: l'ultima schermata aperta è quella in cima allo stack
+  useBackHandler(isActiveTab && viewState === 'setup', () => setViewState('list'));
+  useBackHandler(isActiveTab && viewState === 'builder', () => {
+    if (!window.confirm('Uscire dall\'editor? Le modifiche non salvate andranno perse.')) return;
+    clearDraft();
+    setEditingSchedaId(null);
+    setViewState('list');
+  });
+  useBackHandler(isActiveTab && isCatalogOpen, () => setIsCatalogOpen(false));
+  useBackHandler(isActiveTab && !!editingExercise, () => { setEditingExercise(null); setEditingExerciseIndex(null); });
+  useBackHandler(isActiveTab && !!detailModalExercise, () => setDetailModalExercise(null));
 
   // Apertura diretta al giorno specifico se richiesto da AllenatiView
   React.useEffect(() => {
